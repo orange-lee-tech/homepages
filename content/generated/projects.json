@@ -375,9 +375,9 @@
       {
         "target": "post.html?f=2026-11-18-csu-ai-association.md",
         "label": {
-          "zh": "查看项目记录",
-          "chinese-traditional": "查看專案記錄",
-          "en": "Read project note"
+          "zh": "查看记录与图片",
+          "chinese-traditional": "查看記錄與圖片",
+          "en": "Read the record and view photos"
         }
       },
       {
@@ -391,6 +391,16 @@
     ],
     "tags": [
       "Gitee"
-    ]
+    ],
+    "image": {
+      "src": "static/assets/evidence/csu-ai-association/website-home.webp",
+      "alt": {
+        "zh": "协会站点示例 · 首页",
+        "chinese-traditional": "協會站點示例 · 首頁",
+        "en": "Association website example · Home"
+      },
+      "width": 1440,
+      "height": 612
+    }
   }
 }

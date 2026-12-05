@@ -180,6 +180,8 @@
       }).join('');
       const tags = (item.tags || []).map((tag) => `<span>${escape(tag)}</span>`).join('');
       const evidence = label(item.evidence);
+      const image = item.image;
+      const cover = image ? `<img class="project-evidence-cover" src="${escape(image.src)}" alt="${escape(label(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : '';
       return `
         <article class="archive-catalog-card${item.featured ? ' is-featured' : ''}" id="${escape(item.id)}">
           <div class="catalog-card-header">
@@ -188,6 +190,7 @@
           </div>
           <h3>${escape(label(item.title))}</h3>
           <p>${escape(label(item.summary))}</p>
+          ${cover}
           ${evidence ? `<div class="project-outcome"><strong>${escape(ui.evidence)}</strong><p>${escape(evidence)}</p></div>` : ''}
           ${tags ? `<div class="project-tags">${tags}</div>` : ''}
           ${links ? `<div class="project-links">${links}</div>` : ''}

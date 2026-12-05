@@ -790,6 +790,26 @@
           "ai-agent"
         ],
         "target": "projects.html#jiuchen-education-platform"
+      },
+      {
+        "id": "career-planning-competition-photos",
+        "year": 2026,
+        "date": "2026-12-05",
+        "type": "progress",
+        "title": {
+          "zh": "职业生涯规划大赛现场影像入档",
+          "chinese-traditional": "職業生涯規劃大賽現場影像入檔",
+          "en": "Career planning competition photos added"
+        },
+        "summary": {
+          "zh": "两张现场照片记录了围绕继电保护职业方向的参赛讲解。",
+          "chinese-traditional": "兩張現場照片記錄了圍繞繼電保護職涯方向的參賽講解。",
+          "en": "Two on-stage photos document a presentation on a career in power system protection."
+        },
+        "capabilityIds": [
+          "collaboration"
+        ],
+        "target": "post.html?f=2026-12-05-career-planning-competition.md"
       }
     ]
   },

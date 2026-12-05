@@ -184,3 +184,13 @@ body.archive-subpage { background: #f6f4ef; color-scheme: light; }
   .archive-subpage .learning-card,
   .archive-subpage .update-post-card { transition: none; }
 }
+
+.project-evidence-cover { display: block; width: 100%; max-width: 54rem; height: auto; margin-block: .45rem; border: 1px solid var(--paper-line, #cbd0d4); }
+.archive-subpage .post-body .evidence-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem 1.75rem; }
+.evidence-gallery figure { margin: 0; min-width: 0; }
+.evidence-gallery a, .archive-subpage .post-body .evidence-gallery img { display: block; }
+.archive-subpage .post-body .evidence-gallery img { width: 100%; height: auto; margin: 0; }
+.evidence-gallery figcaption { margin-top: .4rem; font-size: .9rem; }
+@media (max-width: 600px) {
+  .archive-subpage .post-body .evidence-gallery { grid-template-columns: minmax(0, 1fr); }
+}
