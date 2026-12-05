@@ -231,7 +231,7 @@
       const button = event.target.closest('button[data-category]');
       if (!button) return;
       active = button.dataset.category;
-      $('#projects-filters button').forEach((candidate) => {
+      $$('#projects-filters button').forEach((candidate) => {
         const selected = candidate === button;
         candidate.classList.toggle('is-active', selected);
         candidate.setAttribute('aria-pressed', String(selected));
