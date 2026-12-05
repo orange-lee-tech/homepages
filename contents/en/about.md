@@ -1,3 +1,18 @@
+# Current direction
+
+Energy & Power · Engineering Informatics & Applied AI. Energy and Power Engineering undergraduate at Central South University.
+
+I turn complex engineering workflows into verifiable, maintainable software. Recent work spans thermal diagrams, backend delivery, and technical-team building.
+
+# Selected engineering work
+
+- **Thermal System Diagram Generator**: 77 symbols and 201 ports. Phase one passed conditionally, with 23 of 24 automated checks and vector PDF and print proof pending.
+- **Jiuchen Education Platform**: Storage and OCR cut over in the production API on November 30. Full device acceptance for this release remains pending.
+- **Youqi AI Video Editor**: Version 1.0.0 shipped on September 22 with a Windows installer.
+- **Central South University AI Society**: Technical-team rules have reached review draft; the association website is a template implementation example.
+
+# Earlier study and research
+
 <div class="md-grid">
 
 <div class="md-card">

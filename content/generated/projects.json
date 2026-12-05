@@ -2,22 +2,223 @@
   "version": 1,
   "page": {
     "title": {
-      "zh": "项目资产",
-      "chinese-traditional": "專案資產",
-      "en": "Projects"
+      "zh": "工程项目",
+      "chinese-traditional": "工程專案",
+      "en": "Engineering Projects"
     },
     "description": {
-      "zh": "汇总持续维护的软件、浏览器扩展与开源工程。论文与投稿记录单独归入 Research。",
-      "chinese-traditional": "彙總持續維護的軟體、瀏覽器擴充功能與開源工程。論文與投稿記錄單獨歸入 Research。",
-      "en": "Maintained software, browser extensions, and open-source engineering work. Papers and submissions are recorded separately under Research."
+      "zh": "从电力热力制图、业务后端到 Windows 软件，记录交付和验收。",
+      "chinese-traditional": "從電力熱力製圖、業務後端到 Windows 軟體，記錄交付和驗收。",
+      "en": "Delivery and verification, from thermal diagrams and production APIs to Windows software."
     }
   },
   "items": [
     {
+      "id": "thermal-system-drawing",
+      "updated": "2026-11-26",
+      "category": "engineering",
+      "status": "conditional",
+      "title": {
+        "zh": "热力系统图出图软件",
+        "chinese-traditional": "熱力系統圖出圖軟體",
+        "en": "Thermal System Diagram Generator"
+      },
+      "summary": {
+        "zh": "将电厂原则性热力系统图的符号、端口和连线规则编码成出图流程，用独立验收核对输出。",
+        "chinese-traditional": "將電廠原則性熱力系統圖的符號、端口和連線規則編碼成出圖流程，用獨立驗收核對輸出。",
+        "en": "Encoded plant-diagram symbols, ports, and connections into a reproducible workflow with independent checks."
+      },
+      "evidence": {
+        "zh": "77 个符号与 201 个端口。阶段一有条件通过，自动项 23/24；矢量 PDF 和试印待完善。",
+        "chinese-traditional": "77 個符號與 201 個端口。階段一有條件通過，自動項 23/24；向量 PDF 和試印待完善。",
+        "en": "77 symbols and 201 ports. Phase one passed conditionally, with 23 of 24 automated checks and vector PDF and print proof pending."
+      },
+      "links": [
+        {
+          "target": "post.html?f=2026-11-26-thermal-system-drawing.md",
+          "label": {
+            "zh": "查看项目记录",
+            "chinese-traditional": "查看專案記錄",
+            "en": "Read project note"
+          }
+        }
+      ],
+      "tags": [
+        "Python",
+        "SVG",
+        "GB/T"
+      ],
+      "featured": true
+    },
+    {
+      "id": "jiuchen-education-platform",
+      "updated": "2026-11-30",
+      "category": "engineering",
+      "status": "production",
+      "title": {
+        "zh": "九辰教育平台",
+        "chinese-traditional": "九辰教育平台",
+        "en": "Jiuchen Education Platform"
+      },
+      "summary": {
+        "zh": "围绕微信小程序、AI 评估和后端，推进可回滚发布、数据迁移及存储与文档解析切流。",
+        "chinese-traditional": "圍繞微信小程式、AI 評估和後端，推進可回滾發布、資料遷移及儲存與文件解析切流。",
+        "en": "Worked across the WeChat client, AI assessment, and backend delivery, including rollback-ready releases and cloud migration."
+      },
+      "evidence": {
+        "zh": "11 月 30 日生产 API 完成存储与 OCR 切流。本轮小程序完整真机验收待确认。",
+        "chinese-traditional": "11 月 30 日生產 API 完成儲存與 OCR 切流。本輪小程式完整真機驗收待確認。",
+        "en": "Storage and OCR cut over in the production API on November 30. Full device acceptance for this release remains pending."
+      },
+      "links": [
+        {
+          "target": "post.html?f=2026-11-30-jiuchen-education-platform.md",
+          "label": {
+            "zh": "查看项目记录",
+            "chinese-traditional": "查看專案記錄",
+            "en": "Read project note"
+          }
+        },
+        {
+          "url": "https://github.com/orange-lee-tech/jiuchen-edu-platform/commit/0fc3104",
+          "label": {
+            "zh": "切流记录",
+            "chinese-traditional": "切流記錄",
+            "en": "Cutover record"
+          }
+        }
+      ],
+      "tags": [
+        "WeChat",
+        "Node.js",
+        "MySQL"
+      ],
+      "featured": true
+    },
+    {
+      "id": "youqi-video-editing-agent",
+      "updated": "2026-09-22",
+      "category": "software",
+      "status": "released",
+      "title": {
+        "zh": "有岐 AI 视频剪辑",
+        "chinese-traditional": "有岐 AI 影片剪輯",
+        "en": "Youqi AI Video Editor"
+      },
+      "summary": {
+        "zh": "把素材理解、剪辑决策和渲染拆成可检查的流程，结合本地素材、可追溯的剪辑决策与人工复核。",
+        "chinese-traditional": "把素材理解、剪輯決策和渲染拆成可檢查的流程，結合本地素材、可追溯的剪輯決策與人工覆核。",
+        "en": "A local-first video editor with inspectable stages for footage analysis, editorial decisions, rendering, and human review."
+      },
+      "evidence": {
+        "zh": "9 月 22 日发布 v1.0.0，附 Windows 安装包。",
+        "chinese-traditional": "9 月 22 日發布 v1.0.0，附 Windows 安裝包。",
+        "en": "Version 1.0.0 shipped on September 22 with a Windows installer."
+      },
+      "links": [
+        {
+          "target": "post.html?f=2026-09-22-youqi-video-editing-agent.md",
+          "label": {
+            "zh": "查看项目记录",
+            "chinese-traditional": "查看專案記錄",
+            "en": "Read project note"
+          }
+        },
+        {
+          "url": "https://github.com/orange-lee-tech/video-editing-agent/releases/tag/v1.0.0",
+          "label": {
+            "zh": "正式发布",
+            "chinese-traditional": "正式發布",
+            "en": "Stable release"
+          }
+        }
+      ],
+      "tags": [
+        "Windows",
+        "Python",
+        "EDL"
+      ],
+      "featured": true
+    },
+    {
+      "id": "pacs-local-workstation",
+      "updated": "2026-12-05",
+      "category": "software",
+      "status": "experimental",
+      "title": {
+        "zh": "PACS 与 Mac mini AI 工作站",
+        "chinese-traditional": "PACS 與 Mac mini AI 工作站",
+        "en": "PACS & Mac mini AI Workstation"
+      },
+      "summary": {
+        "zh": "研究本地模型、云端委派和人工授权如何协作，并记录验证失败与改进过程。",
+        "chinese-traditional": "研究本地模型、雲端委派和人工授權如何協作，並記錄驗證失敗與改進過程。",
+        "en": "An experimental workstation for local models, cloud delegation, and human authorization."
+      },
+      "evidence": {
+        "zh": "T6-A 已记录原生工具选择通过；真实宿主操作与后续续接仍待验证。",
+        "chinese-traditional": "T6-A 已記錄原生工具選擇通過；真實宿主操作與後續續接仍待驗證。",
+        "en": "T6-A validated native tool selection; host execution and follow-up remain unverified."
+      },
+      "links": [
+        {
+          "url": "https://github.com/orange-lee-tech/Artificial-Intelligence/commit/9ef0236",
+          "label": {
+            "zh": "实验记录",
+            "chinese-traditional": "實驗記錄",
+            "en": "Experiment record"
+          }
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "MCP"
+      ]
+    },
+    {
+      "id": "website-teaching-templates",
+      "updated": "2026-11-27",
+      "category": "software",
+      "status": "released",
+      "title": {
+        "zh": "双建站教学模板",
+        "chinese-traditional": "雙建站教學範本",
+        "en": "Two Website Teaching Templates"
+      },
+      "summary": {
+        "zh": "从个人主页与企业官网提炼两套可 Fork 的教学模板，保留多页结构与离线预览。",
+        "chinese-traditional": "從個人主頁與企業官網提煉兩套可 Fork 的教學範本，保留多頁結構與離線預覽。",
+        "en": "Two forkable templates distilled from a portfolio and a company website, with offline previews."
+      },
+      "evidence": null,
+      "links": [
+        {
+          "url": "https://github.com/orange-lee-tech/your-first-homepages",
+          "label": {
+            "zh": "个人主页",
+            "chinese-traditional": "個人主頁",
+            "en": "Portfolio"
+          }
+        },
+        {
+          "url": "https://github.com/orange-lee-tech/your-first-company-website",
+          "label": {
+            "zh": "企业官网",
+            "chinese-traditional": "企業官網",
+            "en": "Company site"
+          }
+        }
+      ],
+      "tags": [
+        "Static Export",
+        "GitHub Pages"
+      ]
+    },
+    {
       "id": "desktop-ai-runtime",
       "category": "engineering",
       "status": "active",
-      "featured": true,
+      "featured": false,
       "updated": "2026-07",
       "title": {
         "zh": "桌面 AI Agent Runtime",
@@ -35,13 +236,14 @@
         "Agent Runtime",
         "MCP",
         "Playwright"
-      ]
+      ],
+      "archive": true
     },
     {
       "id": "ielts-learning-assistant",
       "category": "engineering",
       "status": "active",
-      "featured": true,
+      "featured": false,
       "updated": "2026-07",
       "title": {
         "zh": "IELTS Learning Assistant",
@@ -68,13 +270,14 @@
           },
           "url": "https://github.com/orange-lee-tech/ielts-learning-assistant"
         }
-      ]
+      ],
+      "archive": true
     },
     {
       "id": "homepage-renovation",
       "category": "opensource",
       "status": "active",
-      "featured": true,
+      "featured": false,
       "updated": "2026-07",
       "title": {
         "zh": "个人主页维护体系翻新",
@@ -102,7 +305,8 @@
           },
           "url": "https://github.com/orange-lee-tech/homepages"
         }
-      ]
+      ],
+      "archive": true
     },
     {
       "id": "public-profiles",
@@ -142,8 +346,51 @@
           },
           "url": "https://openreview.net/profile?id=%7EYucheng_Li13"
         }
-      ]
+      ],
+      "archive": true
     }
   ],
-  "generatedBy": "content/projects.yml"
+  "generatedBy": "content/projects.yml",
+  "association": {
+    "id": "csu-ai-association",
+    "updated": "2026-11-18",
+    "category": "collaboration",
+    "status": "active",
+    "title": {
+      "zh": "中南大学人工智能协会",
+      "chinese-traditional": "中南大學人工智能協會",
+      "en": "Central South University AI Society"
+    },
+    "summary": {
+      "zh": "2026 年 11 月 18 日联合创立，现主推技术部建设，包括 Gitee 协作底座与组织条例。",
+      "chinese-traditional": "2026 年 11 月 18 日聯合創立，現主推技術部建設，包括 Gitee 協作基礎與組織條例。",
+      "en": "Co-founded on November 18, 2026, and currently leading technical team development, including Gitee collaboration and governance."
+    },
+    "evidence": {
+      "zh": "技术部条例已有修订审议稿；协会站点是建站模板应用示例。",
+      "chinese-traditional": "技術部條例已有修訂審議稿；協會站點是建站範本應用示例。",
+      "en": "Technical-team rules have reached review draft; the association website is a template implementation example."
+    },
+    "links": [
+      {
+        "target": "post.html?f=2026-11-18-csu-ai-association.md",
+        "label": {
+          "zh": "查看项目记录",
+          "chinese-traditional": "查看專案記錄",
+          "en": "Read project note"
+        }
+      },
+      {
+        "url": "https://github.com/orange-lee-tech/your-first-company-website/commit/b02f03df56393bcaf205ef3789d81fcab28e3921",
+        "label": {
+          "zh": "站点示例",
+          "chinese-traditional": "站點示例",
+          "en": "Website example"
+        }
+      }
+    ],
+    "tags": [
+      "Gitee"
+    ]
+  }
 }

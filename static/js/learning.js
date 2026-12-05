@@ -101,7 +101,7 @@
       return `
         <article class="learning-card" id="${esc(item.id || `knowledge-${index + 1}`)}">
           <div class="learning-card-header">
-            <span class="learning-card-index">${String(index + 1).padStart(2, '0')} · ${esc(item.category || 'knowledge')}</span>
+            <span class="learning-card-index">${esc(text(item.label))}</span>
           </div>
           <h3>${esc(text(item.title))}</h3>
           <p>${esc(text(item.summary))}</p>

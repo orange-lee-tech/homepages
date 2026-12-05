@@ -48,6 +48,18 @@ design-images:
   - work18.jpg
   - work19.jpg
 posts:
+  - title: "九辰教育平台"
+    date: "2026-11-30"
+    file: 2026-11-30-jiuchen-education-platform.md
+  - title: "热力系统图出图软件"
+    date: "2026-11-26"
+    file: 2026-11-26-thermal-system-drawing.md
+  - title: "中南大学人工智能协会"
+    date: "2026-11-18"
+    file: 2026-11-18-csu-ai-association.md
+  - title: "有岐 AI 视频剪辑"
+    date: "2026-09-22"
+    file: 2026-09-22-youqi-video-editing-agent.md
   - title: AI 视频编导软件：能力边界与产品化验证
     date: "2026-08-30"
     file: 2026-08-30-ai-video-directing-software.md

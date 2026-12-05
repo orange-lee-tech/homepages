@@ -181,11 +181,7 @@ function renderCards(records, root) {
     });
     const selected = records.filter((record) => record.pages?.includes('projects'));
     renderCards(selected, root);
-    const title = $('#collaboration-title'); if (title) title.textContent = COPY[language()].records;
-    const description = $('#collaboration-description'); if (description) description.textContent = COPY[language()].note;
-    const label = $('#collaboration-label'); if (label) label.textContent = '02 / PORTFOLIO RECORDS';
-    const anchor = $('#projects-collaboration-link'); if (anchor) anchor.textContent = COPY[language()].records;
-    const count = $('#projects-count'); if (count) count.textContent = String(Number(count.textContent || 0) + selected.length);
+
   }
 
   async function renderLearning(records) {
@@ -214,7 +210,18 @@ function renderCards(records, root) {
     const matrix = document.createElement('div');
     matrix.className = 'portfolio-evidence-grid';
     matrix.innerHTML = selected.map((record) => `<a id="record-${esc(record.id)}" href="${esc(ArchiveChrome.withLanguage(record.target))}"><span>${esc(record.timelineDate)}</span><strong>${esc(text(record.title))}</strong><small>${esc((record.capabilities || []).join(' · '))}</small></a>`).join('');
-    root.replaceChildren(...preserved, matrix);
+    if (undergraduateMarker) {
+      const early = document.createElement('details');
+      early.className = 'catalog-archive honors-history';
+      const heading = document.createElement('summary');
+      heading.textContent = language() === 'en' ? 'Earlier honors' : language() === 'zh' ? '早期荣誉' : '早期榮譽';
+      early.append(heading, ...preserved);
+      const current = [];
+      for (let node = undergraduateMarker; node; node = node.nextSibling) current.push(node);
+      root.replaceChildren(...current, matrix, early);
+    } else {
+      root.append(matrix);
+    }
     const title = $('#honors-title'); if (title) title.textContent = COPY[language()].evidence;
   }
 

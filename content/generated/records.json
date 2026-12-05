@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-03",
+  "updated": "2026-12-05",
   "page": {
     "title": {
       "zh": "本科数字履历主记录",
@@ -2213,17 +2213,17 @@
       ],
       "size": "standard",
       "featured": false,
-      "timelineDate": "2023",
+      "timelineDate": "2026-05-25",
       "timelineType": "progress",
       "title": {
-        "zh": "两项独立奖学金｜累计 14,000 元",
-        "en": "Two Independent Scholarships | RMB 14,000 Total",
-        "chinese-traditional": "兩項獨立獎學金｜累計 14,000 元"
+        "zh": "三类奖学金｜累计 16,000 元",
+        "chinese-traditional": "三類獎學金｜累計 16,000 元",
+        "en": "Three scholarships · RMB 16,000"
       },
       "period": {
-        "zh": "高三—大三",
-        "en": "Senior high school—third undergraduate year",
-        "chinese-traditional": "高三—大三"
+        "zh": "高三至本科阶段",
+        "chinese-traditional": "高三至本科階段",
+        "en": "High school through undergraduate studies"
       },
       "role": {
         "zh": "奖学金获得者",
@@ -2231,9 +2231,9 @@
         "chinese-traditional": "獎學金獲得者"
       },
       "summary": {
-        "zh": "两项奖学金来源相互独立：高三获昆明市西山区教育体育局颁发的西山区突破者奖学金 5,000 元；大一、大二、大三连续三年获太阳慈善公益基金会的太阳慈善公益奖学金，每次 3,000 元；两项合计 14,000 元。",
-        "en": "The two scholarships are independent awards from different organizations: a RMB 5,000 Xishan District Breakthrough Scholarship from the Kunming Xishan District Education and Sports Bureau in the final year of high school, and the RMB 3,000 Sun Charity Public-welfare Scholarship from the Sun Charity Foundation in each of the first three undergraduate years, totaling RMB 14,000.",
-        "chinese-traditional": "兩項獎學金來源相互獨立：高三獲昆明市西山區教育體育局頒發的西山區突破者獎學金 5,000 元；大一、大二、大三連續三年獲太陽慈善公益基金會的太陽慈善公益獎學金，每次 3,000 元；兩項合計 14,000 元。"
+        "zh": "西山区突破者奖学金 5,000 元、太阳慈善公益奖学金共 9,000 元、岳阳联创热能奖学金 2,000 元。",
+        "chinese-traditional": "西山區突破者獎學金 5,000 元、太陽慈善公益獎學金共 9,000 元、岳陽聯創熱能獎學金 2,000 元。",
+        "en": "RMB 5,000 from the Xishan District scholarship, RMB 9,000 from Sun Charity, and RMB 2,000 from Yueyang Lianchuang Thermal Energy."
       },
       "actions": [],
       "outcomes": [
@@ -2248,9 +2248,9 @@
           "chinese-traditional": "太陽慈善公益獎學金｜太陽慈善公益基金會｜3,000 元 × 3（大一、大二、大三），合計 9,000 元。"
         },
         {
-          "zh": "两项独立奖学金累计 14,000 元。",
-          "en": "Two independent scholarships totaling RMB 14,000.",
-          "chinese-traditional": "兩項獨立獎學金累計 14,000 元。"
+          "zh": "岳阳联创热能奖学金｜2026 年 5 月 25 日｜2,000 元。",
+          "chinese-traditional": "岳陽聯創熱能獎學金｜2026 年 5 月 25 日｜2,000 元。",
+          "en": "Yueyang Lianchuang Thermal Energy Scholarship | May 25, 2026 | RMB 2,000."
         },
         {
           "zh": "太阳慈善公益奖学金与基金会服务经历共同构成长期支持与回馈关系。",
@@ -2263,26 +2263,6 @@
           "zh": "奖学金",
           "en": "Scholarship",
           "chinese-traditional": "獎學金"
-        },
-        {
-          "zh": "两项独立奖项",
-          "en": "Two Independent Awards",
-          "chinese-traditional": "兩項獨立獎項"
-        },
-        {
-          "zh": "高中荣誉",
-          "en": "High-school Honor",
-          "chinese-traditional": "高中榮譽"
-        },
-        {
-          "zh": "本科荣誉",
-          "en": "Undergraduate Honor",
-          "chinese-traditional": "本科榮譽"
-        },
-        {
-          "zh": "累计 14,000 元",
-          "en": "RMB 14,000 Total",
-          "chinese-traditional": "累計 14,000 元"
         }
       ],
       "capabilities": [],
@@ -3074,13 +3054,13 @@
         "capabilities"
       ],
       "size": "extended",
-      "featured": true,
-      "timelineDate": "2026-08-30",
-      "timelineType": "progress",
+      "featured": false,
+      "timelineDate": "2026-09-22",
+      "timelineType": "milestone",
       "title": {
-        "zh": "AI 视频剪辑软件：能力边界与产品化验证",
-        "chinese-traditional": "AI 視頻剪輯軟體：能力邊界與產品化驗證",
-        "en": "AI Video Editing Software: Capability Boundaries and Product Validation"
+        "zh": "有岐 AI 视频剪辑",
+        "chinese-traditional": "有岐 AI 影片剪輯",
+        "en": "Youqi AI Video Editor"
       },
       "period": {
         "zh": "2026-08-10—持续开发",
@@ -3093,9 +3073,9 @@
         "en": "Independent product design / AI-assisted development and validation"
       },
       "summary": {
-        "zh": "独立推进本地优先的 AI 视频剪辑软件，不把目标设为“让模型包办一切”，而是持续验证 AI 在规划、素材理解、剪辑决策、EDL、渲染与复核各环节真正能负责什么、必须被什么证据约束；截至 0.1.3 已进入 Windows Human Gate 产品验证，并开始为软件著作权申报整理工程资产。",
-        "chinese-traditional": "獨立推進本地優先的 AI 視頻剪輯軟體，不把目標設為「讓模型包辦一切」，而是持續驗證 AI 在規劃、素材理解、剪輯決策、EDL、渲染與複核各環節真正能負責什麼、必須被什麼證據約束；截至 0.1.3 已進入 Windows Human Gate 產品驗證，並開始為軟體著作權申報整理工程資產。",
-        "en": "Independently developing a local-first AI video editor, with the goal not of letting a model do everything but of testing what AI can genuinely own—and what evidence must constrain it—across planning, media understanding, editorial decisions, EDL, rendering, and review; by v0.1.3 the project had entered Windows Human Gate product validation and software-copyright preparation."
+        "zh": "把素材理解、剪辑决策和渲染拆成可检查的流程，结合本地素材、可追溯的剪辑决策与人工复核。",
+        "chinese-traditional": "把素材理解、剪輯決策和渲染拆成可檢查的流程，結合本地素材、可追溯的剪輯決策與人工覆核。",
+        "en": "A local-first video editor with inspectable stages for footage analysis, editorial decisions, rendering, and human review."
       },
       "actions": [
         {
@@ -3121,9 +3101,9 @@
       ],
       "outcomes": [
         {
-          "zh": "已形成公开代码仓库、Windows 可安装版本与 0.1.3 版本迭代链路，当前仍处于结构施工和产品验证阶段。",
-          "chinese-traditional": "已形成公開代碼倉庫、Windows 可安裝版本與 0.1.3 版本迭代鏈路，當前仍處於結構施工和產品驗證階段。",
-          "en": "Produced a public code repository, installable Windows builds, and a v0.1.3 iteration path; the product remains in structural construction and validation."
+          "zh": "9 月 22 日发布 v1.0.0，附 Windows 安装包。",
+          "chinese-traditional": "9 月 22 日發布 v1.0.0，附 Windows 安裝包。",
+          "en": "Version 1.0.0 shipped on September 22 with a Windows installer."
         },
         {
           "zh": "建立从自动化测试到 Human Gate 的分层验证机制，显式记录失败、阻塞条件与恢复路径。",
@@ -3171,6 +3151,14 @@
       "media": [],
       "links": [
         {
+          "url": "https://github.com/orange-lee-tech/video-editing-agent/releases/tag/v1.0.0",
+          "label": {
+            "zh": "正式发布",
+            "chinese-traditional": "正式發布",
+            "en": "Stable release"
+          }
+        },
+        {
           "label": {
             "zh": "GitHub 仓库",
             "chinese-traditional": "GitHub 倉庫",
@@ -3187,7 +3175,7 @@
         }
       ],
       "relatedPost": "2026-08-30-ai-video-directing-software.md",
-      "displayPriority": 160
+      "displayPriority": 20
     }
   ],
   "generatedBy": "content/records.yml"

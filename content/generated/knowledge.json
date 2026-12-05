@@ -20,6 +20,24 @@
   },
   "items": [
     {
+      "id": "course-offline-lookup",
+      "category": "learning",
+      "title": {
+        "zh": "467 页课件离线速查台",
+        "chinese-traditional": "467 頁課件離線速查台",
+        "en": "Offline Index for 467 Pages of Course Material"
+      },
+      "summary": {
+        "zh": "用页码锚点、四套索引和 46 张速查卡串联课程资料，交付单文件 HTML；检索速度与学习效果仍待量化。",
+        "chinese-traditional": "用頁碼錨點、四套索引和 46 張速查卡串聯課程資料，交付單檔 HTML；檢索速度與學習成效仍待量化。",
+        "en": "A single-file HTML tool linking 467 pages to four indexes and 46 quick-reference cards. Retrieval speed and study outcomes remain unmeasured."
+      },
+      "tags": [
+        "Offline HTML",
+        "Information retrieval"
+      ]
+    },
+    {
       "id": "ai-engineering",
       "category": "engineering",
       "title": {

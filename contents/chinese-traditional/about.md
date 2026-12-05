@@ -1,3 +1,18 @@
+# 當前方向
+
+能源動力 × 工程資訊化與 AI 工程。中南大學能源與動力工程本科生。
+
+把複雜工程流程做成可驗證、可維護的軟體。近期實踐包括熱力系統出圖、教育平台後端交付和 AI 協會技術部建設。
+
+# 代表工程成果
+
+- **熱力系統圖出圖軟體**：77 個符號與 201 個端口。階段一有條件通過，自動項 23/24；向量 PDF 和試印待完善。
+- **九辰教育平台**：11 月 30 日生產 API 完成儲存與 OCR 切流。本輪小程式完整真機驗收待確認。
+- **有岐 AI 影片剪輯**：9 月 22 日發布 v1.0.0，附 Windows 安裝包。
+- **中南大學人工智能協會**：技術部條例已有修訂審議稿；協會站點是建站範本應用示例。
+
+# 歷史學習與研究
+
 <div class="md-grid">
 
 <div class="md-card">
@@ -10,7 +25,7 @@
 
 - **論文投稿**：AAAI 2027 投稿《BRFC: Bounded Residual Feasibility Correction for Pretrained Neural PDE Surrogates》，作者順序為 Jinlong Li、Fengyi Zhang、Yongjie Hu、Yucheng Li、Shengjun Liu；Yucheng Li 位列第四
 - **交換學習**：2026 年 2 月 22 日至 6 月 30 日，於元智大學機械工程學系完成 128 天交換學習
-- **工程實踐**：持續開發桌面 AI Runtime、瀏覽器擴展與內容維護工具
+- **
 
 # 可驗證成果
 

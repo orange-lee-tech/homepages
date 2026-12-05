@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-08-30",
+  "updated": "2026-12-05",
   "chrome": {
     "brand": {
       "zh": "石墨数字档案馆",
@@ -29,31 +29,31 @@
     "name": "Li Yucheng",
     "chineseName": "李雨橙",
     "role": {
-      "zh": "工程探索者 · 科研实践者 · 软件构建者",
-      "chinese-traditional": "工程探索者 · 科研實踐者 · 軟體構建者",
-      "en": "Engineer · Researcher · Builder"
+      "zh": "能源动力 × 工程信息化与 AI 工程",
+      "chinese-traditional": "能源動力 × 工程資訊化與 AI 工程",
+      "en": "Energy & Power · Engineering Informatics & Applied AI"
     },
     "thesis": {
-      "zh": "以能源动力与工程仿真为专业主线，把科研分析、运行校核意识、AI 软件构建和工程管理方法沉淀为可验证、可维护的成果。",
-      "chinese-traditional": "以能源動力與工程模擬為專業主線，把科研分析、運行校核意識、AI 軟體構建和工程管理方法沉澱為可驗證、可維護的成果。",
-      "en": "Anchored in energy engineering and simulation, turning research analysis, operational-verification thinking, AI software building, and engineering-management methods into verifiable, maintainable outcomes."
+      "zh": "把复杂工程流程做成可验证、可维护的软件。近期实践包括热力系统出图、教育平台后端交付和 AI 协会技术部建设。",
+      "chinese-traditional": "把複雜工程流程做成可驗證、可維護的軟體。近期實踐包括熱力系統出圖、教育平台後端交付和 AI 協會技術部建設。",
+      "en": "I turn complex engineering workflows into verifiable, maintainable software. Recent work spans thermal diagrams, backend delivery, and technical-team building."
     },
     "status": {
-      "zh": "中南大学能源与动力工程本科生；2026 年完成元智大学机械工程学系交换学习与中国科学院近代物理研究所八周科研实习。",
-      "chinese-traditional": "中南大學能源與動力工程本科生；2026 年完成元智大學機械工程學系交換學習與中國科學院近代物理研究所八週科研實習。",
-      "en": "Undergraduate in Energy and Power Engineering; completed a 2026 Mechanical Engineering exchange at Yuan Ze University and an eight-week research internship at the Institute of Modern Physics, CAS."
+      "zh": "中南大学能源与动力工程本科生",
+      "chinese-traditional": "中南大學能源與動力工程本科生",
+      "en": "Energy and Power Engineering undergraduate at Central South University"
     },
     "phase": {
-      "zh": "本科阶段 · 工程实践、系统交付与长期维护",
-      "chinese-traditional": "本科階段 · 工程實踐、系統交付與長期維護",
-      "en": "Undergraduate stage · engineering practice, system delivery, and long-term maintenance"
+      "zh": "职业方向：工程信息化与电力行业数字化",
+      "chinese-traditional": "職業方向：工程資訊化與電力產業數位化",
+      "en": "Career direction: engineering informatics in the power sector"
     },
     "focus": {
-      "zh": "能源动力、工程仿真、运行校核、AI 系统工程与工程管理",
-      "chinese-traditional": "能源動力、工程模擬、運行校核、AI 系統工程與工程管理",
-      "en": "Energy systems, simulation, operational verification, AI systems engineering, and engineering management"
+      "zh": "工程建模 · 软件交付 · 运行验证 · AI 工程",
+      "chinese-traditional": "工程建模 · 軟體交付 · 運行驗證 · AI 工程",
+      "en": "Engineering modeling · delivery · verification · applied AI"
     },
-    "build": "PROFILE BUILD 2026.08",
+    "build": "PROFILE BUILD 2026.12",
     "ports": [
       {
         "id": "github",
@@ -69,24 +69,32 @@
         "id": "email",
         "label": "Email",
         "url": "mailto:1010969261@qq.com"
+      }
+    ],
+    "projects": [
+      {
+        "text": {
+          "zh": "热力系统图出图软件",
+          "chinese-traditional": "熱力系統圖出圖軟體",
+          "en": "Thermal System Diagram Generator"
+        },
+        "target": "projects.html#thermal-system-drawing"
       },
       {
-        "id": "wechat",
-        "label": {
-          "zh": "微信公众号",
-          "chinese-traditional": "微信公眾號",
-          "en": "WeChat Official Account"
+        "text": {
+          "zh": "九辰教育平台",
+          "chinese-traditional": "九辰教育平台",
+          "en": "Jiuchen Education Platform"
         },
-        "pending": true
+        "target": "projects.html#jiuchen-education-platform"
       },
       {
-        "id": "maimai",
-        "label": {
-          "zh": "脉脉",
-          "chinese-traditional": "脈脈",
-          "en": "Maimai"
+        "text": {
+          "zh": "有岐 AI 视频剪辑",
+          "chinese-traditional": "有岐 AI 影片剪輯",
+          "en": "Youqi AI Video Editor"
         },
-        "pending": true
+        "target": "projects.html#youqi-video-editing-agent"
       }
     ]
   },
@@ -313,9 +321,9 @@
       "en": "Capability Formation Timeline"
     },
     "description": {
-      "zh": "以真实经历、项目和成果解释能力如何形成，而不是展示抽象成长百分比。",
-      "chinese-traditional": "以真實經歷、專案與成果解釋能力如何形成，而不是展示抽象成長百分比。",
-      "en": "Factual experiences, projects, and outcomes explain how capabilities formed—without artificial growth percentages."
+      "zh": "按年份浏览完整成长轨迹。选中一个节点可查看成果与对应证据。",
+      "chinese-traditional": "按年份瀏覽完整成長軌跡。選中一個節點可查看成果與對應證據。",
+      "en": "Browse the complete timeline by year. Open an event to see its outcome and evidence."
     },
     "events": [
       {
@@ -698,6 +706,90 @@
           "collaboration"
         ],
         "target": "post.html?f=2026-08-30-ai-video-directing-software.md"
+      },
+      {
+        "id": "youqi-video-editing-agent",
+        "year": 2026,
+        "date": "2026-09-22",
+        "type": "milestone",
+        "title": {
+          "zh": "有岐 AI 视频剪辑",
+          "chinese-traditional": "有岐 AI 影片剪輯",
+          "en": "Youqi AI Video Editor"
+        },
+        "summary": {
+          "zh": "9 月 22 日发布 v1.0.0，附 Windows 安装包。",
+          "chinese-traditional": "9 月 22 日發布 v1.0.0，附 Windows 安裝包。",
+          "en": "Version 1.0.0 shipped on September 22 with a Windows installer."
+        },
+        "capabilityIds": [
+          "ai-agent",
+          "full-stack"
+        ],
+        "target": "projects.html#youqi-video-editing-agent"
+      },
+      {
+        "id": "csu-ai-association",
+        "year": 2026,
+        "date": "2026-11-18",
+        "type": "milestone",
+        "title": {
+          "zh": "中南大学人工智能协会",
+          "chinese-traditional": "中南大學人工智能協會",
+          "en": "Central South University AI Society"
+        },
+        "summary": {
+          "zh": "技术部条例已有修订审议稿；协会站点是建站模板应用示例。",
+          "chinese-traditional": "技術部條例已有修訂審議稿；協會站點是建站範本應用示例。",
+          "en": "Technical-team rules have reached review draft; the association website is a template implementation example."
+        },
+        "capabilityIds": [
+          "collaboration",
+          "ai-agent"
+        ],
+        "target": "projects.html#csu-ai-association"
+      },
+      {
+        "id": "thermal-system-drawing",
+        "year": 2026,
+        "date": "2026-11-26",
+        "type": "milestone",
+        "title": {
+          "zh": "热力系统图出图软件",
+          "chinese-traditional": "熱力系統圖出圖軟體",
+          "en": "Thermal System Diagram Generator"
+        },
+        "summary": {
+          "zh": "77 个符号与 201 个端口。阶段一有条件通过，自动项 23/24；矢量 PDF 和试印待完善。",
+          "chinese-traditional": "77 個符號與 201 個端口。階段一有條件通過，自動項 23/24；向量 PDF 和試印待完善。",
+          "en": "77 symbols and 201 ports. Phase one passed conditionally, with 23 of 24 automated checks and vector PDF and print proof pending."
+        },
+        "capabilityIds": [
+          "energy-power",
+          "full-stack"
+        ],
+        "target": "projects.html#thermal-system-drawing"
+      },
+      {
+        "id": "jiuchen-education-platform",
+        "year": 2026,
+        "date": "2026-11-30",
+        "type": "milestone",
+        "title": {
+          "zh": "九辰教育平台",
+          "chinese-traditional": "九辰教育平台",
+          "en": "Jiuchen Education Platform"
+        },
+        "summary": {
+          "zh": "11 月 30 日生产 API 完成存储与 OCR 切流。本轮小程序完整真机验收待确认。",
+          "chinese-traditional": "11 月 30 日生產 API 完成儲存與 OCR 切流。本輪小程式完整真機驗收待確認。",
+          "en": "Storage and OCR cut over in the production API on November 30. Full device acceptance for this release remains pending."
+        },
+        "capabilityIds": [
+          "full-stack",
+          "ai-agent"
+        ],
+        "target": "projects.html#jiuchen-education-platform"
       }
     ]
   },
@@ -710,19 +802,16 @@
         "en": "Collaboration Network"
       },
       "description": {
-        "zh": "项目组织、学生工作、社会实践与长期协同交付。",
-        "chinese-traditional": "專案組織、學生工作、社會實踐與長期協同交付。",
-        "en": "Project organization",
-        "student work": null,
-        "public service": null,
-        "and long-term collaborative delivery.": null
+        "zh": "2026 年 11 月 18 日联合创立，现主推技术部建设，包括 Gitee 协作底座与组织条例。",
+        "chinese-traditional": "2026 年 11 月 18 日聯合創立，現主推技術部建設，包括 Gitee 協作基礎與組織條例。",
+        "en": "Co-founded on November 18, 2026, and currently leading technical team development, including Gitee collaboration and governance."
       },
       "count": {
         "zh": "组织 · 沟通 · 交付",
         "chinese-traditional": "組織 · 溝通 · 交付",
         "en": "Organize · Communicate · Deliver"
       },
-      "updated": "2026-07",
+      "updated": "2026-12",
       "target": "projects.html#collaboration",
       "visual": "network",
       "terms": [
@@ -741,11 +830,12 @@
           "size": "main"
         },
         {
-          "text": "学工办",
-          "en": "Student Office",
+          "text": "AI 协会",
+          "en": "AI Society",
           "x": 70,
           "y": 18,
-          "size": "main"
+          "size": "main",
+          "chinese-traditional": "AI 協會"
         },
         {
           "text": "志愿服务",

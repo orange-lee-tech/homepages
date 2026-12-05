@@ -391,7 +391,7 @@
         </div>
       </section>`;
 
-    $('#updates-stream').innerHTML = `${mediaArchiveBlock(collections)}${documentBlock}`;
+    $('#updates-stream').innerHTML = `${documentBlock}${mediaArchiveBlock(collections)}`;
     $$('.media-viewport').forEach(initTrack);
     initDialog();
   }

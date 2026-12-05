@@ -45,6 +45,14 @@
       "evidence": [
         {
           "text": {
+            "zh": "热力系统图出图软件",
+            "chinese-traditional": "熱力系統圖出圖軟體",
+            "en": "Thermal System Diagram Generator"
+          },
+          "target": "projects.html#thermal-system-drawing"
+        },
+        {
+          "text": {
             "zh": "中南大学能源与动力工程本科阶段学习。",
             "chinese-traditional": "中南大學能源與動力工程本科階段學習。",
             "en": "Undergraduate study in Energy and Power Engineering at Central South University."
@@ -121,6 +129,22 @@
       "evidence": [
         {
           "text": {
+            "zh": "有岐 AI 视频剪辑",
+            "chinese-traditional": "有岐 AI 影片剪輯",
+            "en": "Youqi AI Video Editor"
+          },
+          "target": "projects.html#youqi-video-editing-agent"
+        },
+        {
+          "text": {
+            "zh": "PACS 与 Mac mini AI 工作站",
+            "chinese-traditional": "PACS 與 Mac mini AI 工作站",
+            "en": "PACS & Mac mini AI Workstation"
+          },
+          "target": "projects.html#pacs-local-workstation"
+        },
+        {
+          "text": {
             "zh": "持续开发桌面 AI Agent Runtime，覆盖工具运行、MCP、Skill、记忆与 Electron 测试。",
             "chinese-traditional": "持續開發桌面 AI Agent Runtime，涵蓋工具執行、MCP、Skill、記憶與 Electron 測試。",
             "en": "Ongoing development of a desktop AI agent runtime covering tools, MCP, skills, memory, and Electron testing."
@@ -194,6 +218,30 @@
       "evidence": [
         {
           "text": {
+            "zh": "热力系统图出图软件",
+            "chinese-traditional": "熱力系統圖出圖軟體",
+            "en": "Thermal System Diagram Generator"
+          },
+          "target": "projects.html#thermal-system-drawing"
+        },
+        {
+          "text": {
+            "zh": "九辰教育平台",
+            "chinese-traditional": "九辰教育平台",
+            "en": "Jiuchen Education Platform"
+          },
+          "target": "projects.html#jiuchen-education-platform"
+        },
+        {
+          "text": {
+            "zh": "有岐 AI 视频剪辑",
+            "chinese-traditional": "有岐 AI 影片剪輯",
+            "en": "Youqi AI Video Editor"
+          },
+          "target": "projects.html#youqi-video-editing-agent"
+        },
+        {
+          "text": {
             "zh": "开发 IELTS Learning Assistant 浏览器扩展。",
             "chinese-traditional": "開發 IELTS Learning Assistant 瀏覽器擴充功能。",
             "en": "Developed the IELTS Learning Assistant browser extension."
@@ -235,6 +283,14 @@
         "Reading Plans"
       ],
       "evidence": [
+        {
+          "text": {
+            "zh": "467 页课件离线速查台",
+            "chinese-traditional": "467 頁課件離線速查台",
+            "en": "Offline Index for 467 Pages of Course Material"
+          },
+          "target": "learning.html#course-offline-lookup"
+        },
         {
           "text": {
             "zh": "2026 年 6 月确定《工程经济》《实验设计与分析》《热交换设计》《财务管理》四本专业书的长期学习计划。",
@@ -362,6 +418,14 @@
         "Public Communication"
       ],
       "evidence": [
+        {
+          "text": {
+            "zh": "中南大学人工智能协会",
+            "chinese-traditional": "中南大學人工智能協會",
+            "en": "Central South University AI Society"
+          },
+          "target": "projects.html#csu-ai-association"
+        },
         {
           "text": {
             "zh": "STR、火箭残骸、MCM 与 MathorCup—BRFC 均为多人建模或科研项目，承担主持、领队、论文结构、LaTeX 制版、代码材料组织或计算流程治理。",

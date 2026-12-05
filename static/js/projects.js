@@ -1,5 +1,11 @@
 (() => {
   const CATEGORY_LABELS = {
+    software: { zh: '软件与 AI', 'chinese-traditional': '軟體與 AI', en: 'Software & AI' },
+    collaboration: { zh: '组织建设', 'chinese-traditional': '組織建設', en: 'Organization' },
+    conditional: { zh: '阶段验收', 'chinese-traditional': '階段驗收', en: 'Phase validation' },
+    production: { zh: '生产交付', 'chinese-traditional': '生產交付', en: 'Production delivery' },
+    released: { zh: '已发布', 'chinese-traditional': '已發布', en: 'Released' },
+    experimental: { zh: '实验验证', 'chinese-traditional': '實驗驗證', en: 'Experiment' },
     all: { zh: '全部', 'chinese-traditional': '全部', en: 'All' },
     engineering: { zh: '工程', 'chinese-traditional': '工程', en: 'Engineering' },
     research: { zh: '研究', 'chinese-traditional': '研究', en: 'Research' },
@@ -12,7 +18,7 @@
   const COPY = {
     zh: {
       eyebrow: '项目',
-      value: '把想法做成可运行、可维护、可检验的成果；真正的工程价值来自长期迭代，而不是一次性的漂亮展示。',
+      value: '用工程建模、软件交付和运行验证解决实际问题。',
       count: '项资产',
       source: '数据驱动 · 持续维护',
       loading: '正在加载项目数据…',
@@ -32,7 +38,7 @@
     },
     'chinese-traditional': {
       eyebrow: '專案',
-      value: '把想法做成可運行、可維護、可檢驗的成果；真正的工程價值來自長期迭代，而不是一次性的漂亮展示。',
+      value: '用工程建模、軟體交付和運行驗證解決實際問題。',
       count: '項資產',
       source: '資料驅動 · 持續維護',
       loading: '正在載入專案資料…',
@@ -52,7 +58,7 @@
     },
     en: {
       eyebrow: 'Projects',
-      value: 'Turn ideas into runnable, maintainable, and testable outcomes. Engineering value comes from sustained iteration, not a one-time polished demo.',
+      value: 'Engineering models, software delivery, and verification for practical problems.',
       count: 'assets',
       source: 'Data-driven · Maintained',
       loading: 'Loading project data…',
@@ -158,40 +164,78 @@
     $('#collaboration-title').textContent = copy.collaborationTitle;
     $('#collaboration-description').textContent = copy.collaborationDescription;
 
+    const ui = language === 'en'
+      ? { featured: 'Selected work', other: 'Additional projects', archive: 'Earlier projects', evidence: 'Outcome' }
+      : language === 'zh'
+        ? { featured: '代表作', other: '更多项目', archive: '历年项目', evidence: '交付与验收' }
+        : { featured: '代表作', other: '更多專案', archive: '歷年專案', evidence: '交付與驗收' };
+    const grid = $('#projects-grid');
+    const escape = ArchiveChrome.escapeHtml;
+
+    function card(item) {
+      const links = (item.links || []).map((entry) => {
+        if (entry.target) return `<a href="${escape(ArchiveChrome.withLanguage(entry.target))}">${escape(label(entry.label))} →</a>`;
+        const href = ArchiveChrome.safeExternalUrl(entry.url);
+        return href ? `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(label(entry.label))} ↗</a>` : '';
+      }).join('');
+      const tags = (item.tags || []).map((tag) => `<span>${escape(tag)}</span>`).join('');
+      const evidence = label(item.evidence);
+      return `
+        <article class="archive-catalog-card${item.featured ? ' is-featured' : ''}" id="${escape(item.id)}">
+          <div class="catalog-card-header">
+            <span class="catalog-card-index">${escape(categoryLabel(item.category))}</span>
+            <span class="project-status">${escape(categoryLabel(item.status) || item.updated || '')}</span>
+          </div>
+          <h3>${escape(label(item.title))}</h3>
+          <p>${escape(label(item.summary))}</p>
+          ${evidence ? `<div class="project-outcome"><strong>${escape(ui.evidence)}</strong><p>${escape(evidence)}</p></div>` : ''}
+          ${tags ? `<div class="project-tags">${tags}</div>` : ''}
+          ${links ? `<div class="project-links">${links}</div>` : ''}
+        </article>`;
+    }
+
+    function showLinkedArchive() {
+      const id = window.location.hash.slice(1);
+      const target = id && document.getElementById(id);
+      const archive = target && target.closest('.catalog-archive');
+      if (archive && !archive.open) {
+        archive.open = true;
+        target.scrollIntoView();
+      }
+    }
+
     function draw() {
       const visible = active === 'all' ? items : items.filter((item) => item.category === active);
-      $('#projects-grid').innerHTML = visible.map((item, index) => {
-        const links = (item.links || []).map((entry) => {
-          const href = ArchiveChrome.safeExternalUrl(entry.url);
-          return href
-            ? `<a href="${ArchiveChrome.escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${ArchiveChrome.escapeHtml(label(entry.label))} ↗</a>`
-            : '';
-        }).join('');
-        const tags = (item.tags || []).map((tag) => `<span>${ArchiveChrome.escapeHtml(tag)}</span>`).join('');
-        return `
-          <article class="archive-catalog-card" id="${ArchiveChrome.escapeHtml(item.id || `project-${index + 1}`)}">
-            <div class="catalog-card-header">
-              <span class="catalog-card-index">${String(index + 1).padStart(2, '0')} · ${ArchiveChrome.escapeHtml(categoryLabel(item.category))}</span>
-              <span class="project-status">${ArchiveChrome.escapeHtml(categoryLabel(item.status) || item.updated || '')}</span>
-            </div>
-            <h2>${ArchiveChrome.escapeHtml(label(item.title))}</h2>
-            <p>${ArchiveChrome.escapeHtml(label(item.summary))}</p>
-            ${tags ? `<div class="project-tags">${tags}</div>` : ''}
-            ${links ? `<div class="project-links">${links}</div>` : ''}
-          </article>`;
-      }).join('');
+      const featured = visible.filter((item) => item.featured);
+      const other = visible.filter((item) => !item.featured && !item.archive);
+      const archived = visible.filter((item) => item.archive);
+      const group = (title, entries, className) => entries.length ? `
+        <section class="project-catalog-group"><h3>${escape(title)}</h3>
+          <div class="project-group-grid ${className}">${entries.map(card).join('')}</div>
+        </section>` : '';
+      grid.innerHTML = group(ui.featured, featured, 'selected-projects') + group(ui.other, other, 'additional-projects') +
+        (archived.length ? `<details class="catalog-archive"><summary>${escape(ui.archive)}</summary><div class="project-group-grid additional-projects">${archived.map(card).join('')}</div></details>` : '');
+      showLinkedArchive();
       setState(`${visible.length} / ${items.length}`);
     }
 
+    const association = $('#association-feature');
+    if (data.association && association) association.innerHTML = card(data.association);
+    window.addEventListener('hashchange', showLinkedArchive);
+
     $('#projects-filters').innerHTML = categories.map((category) =>
-      `<button type="button" class="catalog-filter${category === active ? ' is-active' : ''}" data-category="${ArchiveChrome.escapeHtml(category)}">${ArchiveChrome.escapeHtml(categoryLabel(category))}</button>`
+      `<button type="button" class="catalog-filter${category === active ? ' is-active' : ''}" data-category="${ArchiveChrome.escapeHtml(category)}" aria-pressed="${category === active}">${ArchiveChrome.escapeHtml(categoryLabel(category))}</button>`
     ).join('');
 
     $('#projects-filters').addEventListener('click', (event) => {
       const button = event.target.closest('button[data-category]');
       if (!button) return;
       active = button.dataset.category;
-      $$('#projects-filters button').forEach((candidate) => candidate.classList.toggle('is-active', candidate === button));
+      $('#projects-filters button').forEach((candidate) => {
+        const selected = candidate === button;
+        candidate.classList.toggle('is-active', selected);
+        candidate.setAttribute('aria-pressed', String(selected));
+      });
       draw();
     });
     draw();
