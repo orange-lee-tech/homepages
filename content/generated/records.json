@@ -15,6 +15,61 @@
   },
   "items": [
     {
+      "id": "career-planning-competition",
+      "kind": "honor",
+      "pages": [
+        "capabilities"
+      ],
+      "size": "standard",
+      "featured": false,
+      "timelineDate": "2026-11",
+      "timelineType": "milestone",
+      "title": {
+        "zh": "职业规划大赛｜校赛金奖 · 院赛一等奖（500 元）",
+        "chinese-traditional": "職業規劃大賽｜校賽金獎 · 院賽一等獎（500 元）",
+        "en": "Career Planning Competition · University Gold and School First Prize (RMB 500)"
+      },
+      "period": {
+        "zh": "2026 年 11 月",
+        "chinese-traditional": "2026 年 11 月",
+        "en": "November 2026"
+      },
+      "role": {
+        "zh": "本科生就业赛道参赛者",
+        "chinese-traditional": "本科生就業賽道參賽者",
+        "en": "Undergraduate Employment Track contestant"
+      },
+      "summary": {
+        "zh": "2026 年 11 月，本科生就业赛道。院赛一等奖（奖金 500 元），校赛金奖。",
+        "chinese-traditional": "2026 年 11 月，本科生就業賽道。院賽一等獎（獎金 500 元），校賽金獎。",
+        "en": "November 2026 · Undergraduate Employment Track. First prize at the school round (RMB 500) and gold at the university final."
+      },
+      "actions": [],
+      "outcomes": [
+        {
+          "zh": "校级决赛金奖",
+          "chinese-traditional": "校級決賽金獎",
+          "en": "Gold award at the university final"
+        },
+        {
+          "zh": "院赛一等奖（奖金 500 元）",
+          "chinese-traditional": "院賽一等獎（獎金 500 元）",
+          "en": "School round first prize (RMB 500)"
+        }
+      ],
+      "tags": [
+        {
+          "zh": "职业规划",
+          "chinese-traditional": "職涯規劃",
+          "en": "Career Planning"
+        }
+      ],
+      "capabilities": [],
+      "target": "post.html?f=2026-12-05-career-planning-competition.md",
+      "media": [],
+      "links": []
+    },
+    {
       "id": "antimony-clean-energy",
       "kind": "engineering",
       "pages": [
