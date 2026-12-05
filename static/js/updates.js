@@ -22,7 +22,8 @@
       designDescription: '以视觉作品记录表达能力与审美实践的形成。',
       read: '阅读全文',
       fallback: '打开记录查看完整内容。',
-      help: '轨道会持续缓慢移动；拖动后停留在所选位置，点击轮播之外的区域恢复自动播放，点击图片可放大。',
+      help: '左右滑动或使用箭头浏览，点按图片放大。桌面端可暂停或恢复自动播放。',
+      previous: '上一张', next: '下一张', play: '播放', pause: '暂停',
       close: '关闭'
     },
     'chinese-traditional': {
@@ -46,7 +47,8 @@
       designDescription: '以視覺作品記錄表達能力與審美實踐的形成。',
       read: '閱讀全文',
       fallback: '開啟記錄查看完整內容。',
-      help: '軌道會持續緩慢移動；拖動後停留在所選位置，點擊輪播之外的區域恢復自動播放，點擊圖片可放大。',
+      help: '左右滑動或使用箭頭瀏覽，點按圖片放大。桌面端可暫停或恢復自動播放。',
+      previous: '上一張', next: '下一張', play: '播放', pause: '暫停',
       close: '關閉'
     },
     en: {
@@ -70,7 +72,8 @@
       designDescription: 'Visual records of how communication and design practice developed.',
       read: 'Read record',
       fallback: 'Open the record to read the complete entry.',
-      help: 'Tracks move continuously at a restrained pace. After dragging, they stay where you leave them; click outside the carousel to resume. Select an image to enlarge it.',
+      help: 'Swipe or use the arrows to browse. Select an image to enlarge it. On desktop, you can pause or resume autoplay.',
+      previous: 'Previous image', next: 'Next image', play: 'Play', pause: 'Pause',
       close: 'Close'
     }
   };
@@ -152,33 +155,32 @@
     return `${directory}${encodeURIComponent(String(file))}`;
   }
 
-  function mediaSequence(collection, clone = false) {
-    const items = collection.files.map((file, index) => {
-      const src = imageUrl(collection.directory, file);
-      const caption = `${collection.title} ${index + 1}`;
-      return `<button type="button" class="media-item${collection.design ? ' is-design' : ''}" data-media-src="${esc(src)}" data-media-caption="${esc(caption)}"${clone ? ' tabindex="-1"' : ''}><img src="${esc(src)}" alt="${clone ? '' : esc(caption)}" loading="lazy" decoding="async" draggable="false"></button>`;
-    }).join('');
-    return `<div class="media-sequence"${clone ? ' aria-hidden="true"' : ''}>${items}</div>`;
-  }
-
-  function mediaRow(collection, index) {
+  function mediaRow(collection, copy) {
+    const id = `media-${collection.id}`;
+    const items = collection.items.map(({ src, caption }) =>
+      `<button type="button" class="media-item${collection.design ? ' is-design' : ''}" data-media-src="${esc(src)}" data-media-caption="${esc(caption)}"><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy" decoding="async" draggable="false"></button>`
+    ).join('');
     return `
-      <section class="media-row" data-media-row="${esc(collection.id)}">
+      <section class="media-row">
         <header class="media-row-header">
-          <span class="media-row-index">${String(index + 1).padStart(2, '0')}</span>
           <div>
-            <h3>${esc(collection.title)}</h3>
+            <h3 id="${id}-title">${esc(collection.title)}</h3>
             <p>${esc(collection.description)}</p>
           </div>
+          <div class="media-controls" role="group" aria-label="${esc(collection.title)}" hidden>
+            <button type="button" data-media-prev aria-label="${esc(copy.previous)}" aria-controls="${id}">‹</button>
+            <button type="button" data-media-play aria-label="${esc(copy.pause)}" aria-controls="${id}" hidden>Ⅱ</button>
+            <button type="button" data-media-next aria-label="${esc(copy.next)}" aria-controls="${id}">›</button>
+          </div>
         </header>
-        <div class="media-viewport" tabindex="0" aria-label="${esc(collection.title)}">
-          <div class="media-track">${mediaSequence(collection, true)}${mediaSequence(collection)}${mediaSequence(collection, true)}</div>
+        <div class="media-viewport" id="${id}" role="group" tabindex="0" aria-labelledby="${id}-title">
+          <div class="media-track"><div class="media-sequence">${items}</div></div>
         </div>
       </section>`;
   }
 
-  function mediaArchiveBlock(collections) {
-    const copy = COPY[ArchiveChrome.language];
+  function mediaArchiveBlock(collections, copy) {
+    if (!collections.length) return '';
     return `
       <section class="media-archive-section" id="images">
         <header class="media-archive-header">
@@ -188,138 +190,184 @@
           </div>
           <p>${esc(copy.imagesDescription)}</p>
         </header>
-        <div class="media-rows">
-          ${collections.map(mediaRow).join('')}
-        </div>
+        <div class="media-rows">${collections.map((collection) => mediaRow(collection, copy)).join('')}</div>
         <p class="media-help">${esc(copy.help)}</p>
       </section>`;
   }
 
-  function initTrack(viewport) {
+  function initTrack(viewport, copy) {
+    const row = viewport.closest('.media-row');
+    const controls = $('.media-controls', row);
+    const previous = $('[data-media-prev]', controls);
+    const next = $('[data-media-next]', controls);
+    const play = $('[data-media-play]', controls);
     const track = $('.media-track', viewport);
-    const firstSequence = $('.media-sequence', track);
+    const sequence = $('.media-sequence', track);
     const dialog = $('#media-dialog');
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = [...sequence.children];
+    const desktop = matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-    let positioned = false;
-    let manuallyPaused = false;
-    let focusPaused = false;
-    let dragging = false;
-    let moved = false;
+    let clones = [];
+    let span = 0;
+    let frameId = 0;
+    let lastFrame;
+    let subpixel = 0;
+    let visible = false;
+    let paused = false;
+    let focused = false;
+    let drag = null;
     let suppressClick = false;
-    let startX = 0;
-    let startScroll = 0;
-    let last = performance.now();
-    let visible = true;
 
-    const setManualPause = (value) => {
-      manuallyPaused = value;
-      viewport.classList.toggle('is-manually-paused', value);
-    };
-
-    const loopSpan = () => {
-      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0') || 0;
-      return firstSequence.scrollWidth + gap;
-    };
-
-    const normalizePosition = () => {
-      const span = loopSpan();
+    function normalizePosition() {
       if (!span) return;
-      while (viewport.scrollLeft >= span * 2) viewport.scrollLeft -= span;
-      while (viewport.scrollLeft < span) viewport.scrollLeft += span;
-    };
+      const current = viewport.scrollLeft;
+      if (current < span - 1) viewport.scrollLeft = current + span;
+      else if (current >= 2 * span - 1) viewport.scrollLeft = current - span;
+    }
 
-    const positionAtMiddleCopy = () => {
-      const span = loopSpan();
-      if (!span) return;
-      viewport.scrollLeft = span;
-      positioned = true;
-      last = performance.now();
-    };
+    function updateControls() {
+      const remaining = viewport.scrollWidth - viewport.clientWidth;
+      controls.hidden = remaining <= 1;
+      previous.disabled = !span && viewport.scrollLeft <= 1;
+      next.disabled = !span && viewport.scrollLeft >= remaining - 1;
+      play.hidden = !span;
+      play.textContent = paused ? '▶' : 'Ⅱ';
+      play.setAttribute('aria-label', paused ? copy.play : copy.pause);
+    }
 
-    requestAnimationFrame(positionAtMiddleCopy);
-    const resizeObserver = new ResizeObserver(() => {
-      if (!positioned) positionAtMiddleCopy();
-      else normalizePosition();
-    });
-    resizeObserver.observe(viewport);
+    function syncAnimation() {
+      const shouldMove = span && visible && !paused && !focused && !drag && !document.hidden && !dialog.open;
+      if (shouldMove && !frameId) {
+        lastFrame = undefined;
+        frameId = requestAnimationFrame(animate);
+      } else if (!shouldMove && frameId) {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+        subpixel = 0;
+      }
+    }
 
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries[0]?.isIntersecting ?? true;
-    }, { threshold: .04 });
-    observer.observe(viewport);
-
-    function frame(now) {
-      const delta = Math.min(48, now - last);
-      last = now;
-      if (positioned && !reduceMotion && !manuallyPaused && !focusPaused && !dragging && visible) {
-        viewport.scrollLeft += delta * 0.018;
+    function animate(now) {
+      if (lastFrame !== undefined) subpixel += Math.min(now - lastFrame, 50) * 0.022;
+      lastFrame = now;
+      const pixels = Math.floor(subpixel);
+      if (pixels) {
+        subpixel -= pixels;
+        viewport.scrollLeft += pixels;
         normalizePosition();
       }
-      requestAnimationFrame(frame);
+      frameId = requestAnimationFrame(animate);
     }
-    requestAnimationFrame(frame);
+
+    function layout() {
+      const previousSpan = span;
+      const phase = previousSpan ? Math.max(0, (viewport.scrollLeft - previousSpan) / previousSpan) : 0;
+      const width = sequence.getBoundingClientRect().width;
+      const useLoop = desktop.matches && !reducedMotion.matches && width > viewport.clientWidth + 1;
+      if (useLoop && !clones.length) {
+        clones = [sequence.cloneNode(true), sequence.cloneNode(true)];
+        for (const clone of clones) {
+          clone.setAttribute('aria-hidden', 'true');
+          for (const button of clone.children) button.tabIndex = -1;
+        }
+        sequence.before(clones[0]);
+        sequence.after(clones[1]);
+      } else if (!useLoop && clones.length) {
+        for (const clone of clones) clone.remove();
+        clones = [];
+      }
+      span = useLoop ? sequence.getBoundingClientRect().left - clones[0].getBoundingClientRect().left : 0;
+      if (span !== previousSpan) {
+        viewport.scrollLeft = span ? span * (1 + phase) : phase * width;
+      }
+      viewport.classList.toggle('is-looping', Boolean(span));
+      updateControls();
+      syncAnimation();
+    }
+
+    function pause(value) {
+      paused = value;
+      updateControls();
+      syncAnimation();
+    }
+
+    function step(direction) {
+      pause(true);
+      normalizePosition();
+      const distance = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : viewport.clientWidth;
+      viewport.scrollBy({ left: direction * distance, behavior: span || reducedMotion.matches ? 'auto' : 'smooth' });
+      normalizePosition();
+      updateControls();
+    }
+
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    play.addEventListener('click', () => pause(!paused));
+    viewport.addEventListener('scroll', () => { if (!span) updateControls(); }, { passive: true });
+    viewport.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    viewport.addEventListener('focusin', () => {
+      focused = true;
+      syncAnimation();
+    });
+    viewport.addEventListener('focusout', (event) => {
+      focused = viewport.contains(event.relatedTarget);
+      syncAnimation();
+    });
 
     viewport.addEventListener('pointerdown', (event) => {
-      if (event.button !== undefined && event.button !== 0) return;
-      dragging = true;
-      moved = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
       suppressClick = false;
-      startX = event.clientX;
-      startScroll = viewport.scrollLeft;
-      setManualPause(true);
-      viewport.classList.add('is-dragging');
-      viewport.setPointerCapture?.(event.pointerId);
+      drag = { id: event.pointerId, x: event.clientX, left: viewport.scrollLeft, started: false };
+      syncAnimation();
     });
-
     viewport.addEventListener('pointermove', (event) => {
-      if (!dragging) return;
-      const distance = event.clientX - startX;
-      if (Math.abs(distance) > 5) moved = true;
-      viewport.scrollLeft = startScroll - distance;
-    });
-
-    const finishDrag = (event) => {
-      if (!dragging) return;
-      dragging = false;
-      suppressClick = moved;
-      viewport.classList.remove('is-dragging');
-      if (viewport.hasPointerCapture?.(event.pointerId)) {
-        viewport.releasePointerCapture(event.pointerId);
+      if (drag?.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (!drag.started) {
+        if (Math.abs(distance) < 7) return;
+        drag.started = true;
+        pause(true);
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(event.pointerId);
       }
+      viewport.scrollLeft = drag.left - distance;
+    });
+    function finishDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      suppressClick = drag.started;
+      drag = null;
+      viewport.classList.remove('is-dragging');
       normalizePosition();
-    };
-
+      syncAnimation();
+    }
     viewport.addEventListener('pointerup', finishDrag);
     viewport.addEventListener('pointercancel', finishDrag);
-
+    viewport.addEventListener('lostpointercapture', finishDrag);
+    viewport.addEventListener('pointerleave', (event) => {
+      if (!drag?.started) finishDrag(event);
+    });
     viewport.addEventListener('click', (event) => {
-      if (!suppressClick) return;
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
       event.preventDefault();
       event.stopPropagation();
-      suppressClick = false;
     }, true);
 
-    viewport.addEventListener('focusin', () => {
-      focusPaused = true;
-    });
-
-    viewport.addEventListener('focusout', (event) => {
-      if (!viewport.contains(event.relatedTarget)) focusPaused = false;
-    });
-
-    viewport.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      setManualPause(true);
-      viewport.scrollLeft += event.key === 'ArrowRight' ? 140 : -140;
-      normalizePosition();
-    });
-
-    document.addEventListener('pointerdown', (event) => {
-      if (viewport.contains(event.target) || dialog?.contains(event.target)) return;
-      setManualPause(false);
-    }, true);
+    new ResizeObserver(layout).observe(viewport);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncAnimation();
+    }).observe(viewport);
+    desktop.addEventListener('change', layout);
+    reducedMotion.addEventListener('change', layout);
+    document.addEventListener('visibilitychange', syncAnimation);
+    dialog.addEventListener('close', syncAnimation);
+    layout();
   }
 
   function initDialog() {
@@ -347,7 +395,13 @@
     const posts = (Array.isArray(config.posts) ? config.posts : [])
       .filter((post) => post?.file)
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    const enriched = await Promise.all(posts.map((post) => enrichPost(post, copy.fallback)));
+    const [enriched, portfolio] = await Promise.all([
+      Promise.all(posts.map((post) => enrichPost(post, copy.fallback))),
+      window.loadPortfolioUpdateCollections().catch((error) => {
+        console.error('Portfolio media:', error);
+        return [];
+      })
+    ]);
 
     const collections = [
       {
@@ -372,7 +426,13 @@
         files: config['design-images'] || [],
         design: true
       }
-    ].filter((item) => item.files.length);
+    ].filter((item) => item.files.length).map((collection) => ({
+      ...collection,
+      items: collection.files.map((file, index) => ({
+        src: imageUrl(collection.directory, file),
+        caption: `${collection.title} ${index + 1}`
+      }))
+    })).concat(portfolio);
 
     const documentBlock = `
       <section class="update-block documents-block" id="documents">
@@ -391,8 +451,8 @@
         </div>
       </section>`;
 
-    $('#updates-stream').innerHTML = `${documentBlock}${mediaArchiveBlock(collections)}`;
-    $$('.media-viewport').forEach(initTrack);
+    $('#updates-stream').innerHTML = `${documentBlock}${mediaArchiveBlock(collections, copy)}`;
+    $$('.media-viewport').forEach((viewport) => initTrack(viewport, copy));
     initDialog();
   }
 
