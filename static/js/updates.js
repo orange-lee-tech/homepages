@@ -454,6 +454,11 @@
     $('#updates-stream').innerHTML = `${documentBlock}${mediaArchiveBlock(collections, copy)}`;
     $$('.media-viewport').forEach((viewport) => initTrack(viewport, copy));
     initDialog();
+
+    // The browser resolves the initial fragment before these sections exist.
+    if (location.hash === '#images' || location.hash === '#documents') {
+      $(location.hash)?.scrollIntoView();
+    }
   }
 
   async function init() {
